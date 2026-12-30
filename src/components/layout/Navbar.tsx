@@ -79,11 +79,15 @@ export default function Navbar() {
     <>
       <header className="fixed top-0 left-0 w-full z-40 grid grid-cols-3 items-center p-6 sm:p-10 lg:p-12 font-open-sauce text-sm font-medium text-white tracking-wide mix-blend-difference">
         <div className="flex justify-start">
-          <p>Christ Revelation Church.</p>
+          <Link href="/" className="hover:opacity-70 transition-opacity duration-300">
+            Christ Revelation Church.
+          </Link>
         </div>
 
         <div className="flex justify-center">
           <button
+            type="button"
+            aria-label="Open navigation menu"
             onClick={() => setIsOpen(true)}
             className="flex flex-col gap-[5px] hover:opacity-70 transition-opacity duration-300 p-2"
           >
@@ -95,6 +99,8 @@ export default function Navbar() {
 
         <div className="flex justify-end">
           <button
+            type="button"
+            aria-label="Open navigation menu"
             onClick={() => setIsOpen(true)}
             className="hover:opacity-70 transition-opacity duration-300 uppercase tracking-widest"
           >
@@ -189,20 +195,26 @@ export default function Navbar() {
 
                 <div className="flex flex-col gap-4 max-w-xs">
                   <div className="overflow-hidden">
-                    <motion.button
-                      variants={itemVariants}
-                      className="w-full bg-[#0c0c0c] text-white py-4 font-open-sauce text-sm font-semibold tracking-wide hover:bg-[#0c0c0c]/80 transition-colors"
-                    >
-                      Send Us A Message
-                    </motion.button>
+                    <motion.div variants={itemVariants}>
+                      <Link
+                        href="/contacts"
+                        onClick={() => setIsOpen(false)}
+                        className="block text-center w-full bg-[#0c0c0c] text-white py-4 font-open-sauce text-sm font-semibold tracking-wide hover:bg-[#0c0c0c]/80 transition-colors"
+                      >
+                        Send Us A Message
+                      </Link>
+                    </motion.div>
                   </div>
                   <div className="overflow-hidden">
-                    <motion.button
-                      variants={itemVariants}
-                      className="w-full bg-[#0048FF] text-white py-4 font-open-sauce text-sm font-semibold tracking-wide hover:bg-[#0048FF]/80 transition-colors"
-                    >
-                      Plan A Visit
-                    </motion.button>
+                    <motion.div variants={itemVariants}>
+                      <Link
+                        href="/events"
+                        onClick={() => setIsOpen(false)}
+                        className="block text-center w-full bg-[#0048FF] text-white py-4 font-open-sauce text-sm font-semibold tracking-wide hover:bg-[#0048FF]/80 transition-colors"
+                      >
+                        Plan A Visit
+                      </Link>
+                    </motion.div>
                   </div>
                 </div>
               </div>

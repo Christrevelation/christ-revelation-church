@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useAllBlogPosts } from "@/lib/useBlogPosts";
+import { useAllBlogPosts, type BlogPost } from "@/lib/useBlogPosts";
 import { isValidImageSrc } from "@/lib/utils";
 
 const BASE_CATEGORIES = ["All", "Faith", "Outreach", "Spiritual Growth", "Community"];
@@ -25,9 +25,12 @@ function BlogCardSkeleton() {
   );
 }
 
-export default function BlogsGrid() {
-  const { posts, isLoading } = useAllBlogPosts();
+export default function BlogsGrid({ initialPosts = [] }: { initialPosts?: BlogPost[] }) {
+  const { posts: fetchedPosts, isLoading: swrLoading } = useAllBlogPosts();
   const [activeCategory, setActiveCategory] = useState("All");
+
+  const posts = fetchedPosts.length > 0 ? fetchedPosts : initialPosts;
+  const isLoading = swrLoading && posts.length === 0;
 
   const publishedPosts = useMemo(
     () => posts.filter((p) => p.status !== "Draft"),

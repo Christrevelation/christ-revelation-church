@@ -1,13 +1,34 @@
+import type { Metadata } from "next";
 import CtaSection from "@/components/home/CtaSection";
+import JsonLd from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildWebPageJsonLd } from "@/lib/seo/jsonld";
 
-export const metadata = {
-  title: "Terms & Conditions | Christ Revelation Church",
-  description: "Terms and Conditions for Christ Revelation Church.",
-};
+const title = "Terms & Conditions";
+const description =
+  "Read the Terms and Conditions governing access to and use of the Christ Revelation Church website and online resources.";
+
+export const metadata: Metadata = buildPageMetadata({
+  title,
+  description,
+  path: "/terms-and-conditions",
+});
 
 export default function TermsConditionsPage() {
   return (
     <main className="w-full flex flex-col min-h-screen bg-[#FAFAFA] text-[#0c0c0c]">
+      <JsonLd
+        data={buildWebPageJsonLd({
+          type: "WebPage",
+          name: `${title} | Christ Revelation Church`,
+          description,
+          path: "/terms-and-conditions",
+          breadcrumbs: [
+            { name: "Home", path: "/" },
+            { name: "Terms & Conditions" },
+          ],
+        })}
+      />
       <section className="w-full pt-32 sm:pt-40 px-6 sm:px-10 lg:px-12 pb-24">
         <div className="max-w-[800px] mx-auto w-full flex flex-col">
           

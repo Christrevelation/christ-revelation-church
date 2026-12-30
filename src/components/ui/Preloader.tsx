@@ -75,9 +75,9 @@ export default function Preloader() {
             transition={{ duration: 1, ease: "easeInOut" }}
           >
             {/* Title */}
-            <h1 className="text-white text-5xl md:text-7xl lg:text-9xl font-ancola">
+            <p aria-hidden="true" className="text-white text-5xl md:text-7xl lg:text-9xl font-ancola">
               revelation
-            </h1>
+            </p>
 
             {/* Progress Number */}
             <div className="absolute bottom-8 right-12 text-blue-800 text-7xl md:text-8xl font-ancola ">

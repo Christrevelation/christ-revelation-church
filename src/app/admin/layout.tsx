@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
 import Sidebar from "@/components/admin/shared/Sidebar";
 import AdminHeader from "@/components/admin/shared/AdminHeader";
 import { AdminAuthProvider } from "@/components/admin/shared/AdminAuthProvider";
 import { ConfirmDialogProvider } from "@/components/ui/ConfirmDialogProvider";
+
+export const metadata: Metadata = {
+  title: "Admin Dashboard",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (

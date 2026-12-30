@@ -1,0 +1,5 @@
+# TODO(seo): confirm dedicated security contact email and renew Expires before 2027-12-31
+Contact: mailto:info@christrevelation.org
+Expires: 2027-12-31T23:59:00.000Z
+Preferred-Languages: en
+Canonical: https://christrevelationchurch.theglobalpeacemakers.org/.well-known/security.txt

@@ -17,6 +17,7 @@ A high-performance modern web platform and administrative command center built f
 - [Key Features](#key-features)
 - [Tech Stack](#tech-stack)
 - [Admin Authentication & Access](#admin-authentication--access)
+- [SEO & Structured Data](#seo--structured-data)
 - [Security Architecture](#security-architecture)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
@@ -65,6 +66,13 @@ Christ Revelation Church is a full-featured digital ministry platform engineered
 - HTML and script sanitization (`sanitizeText`) against XSS.
 - In-memory sliding-window rate limiting on all endpoints (protecting auth, forms, uploads, and admin operations).
 
+### 6. Production SEO, Structured Data & AI-Search Readiness
+- **Centralized SEO Config**: All site-wide metadata, canonical URL policy, organization details, and crawler rules live in `src/seo.config.ts`, consumed via `src/lib/seo/metadata.ts`.
+- **Full `<head>` Metadata**: Unique `<title>`, 120–160 char meta descriptions, absolute self-referencing canonicals, Open Graph, and Twitter/X cards on every static and dynamic route.
+- **Server-Rendered Content (SSR/SSG)**: Dynamic `/blogs/[id]` and `/events/[id]` pages fetch from Supabase on the server (with `notFound()` returning real HTTP `404`s); `/sermons/[id]` and `/ministries/[id]` are statically pre-rendered via `generateStaticParams`.
+- **JSON-LD Structured Data**: Validated Schema.org markup (`Church` + `Organization` + `WebSite`, `FAQPage`, `BlogPosting`, `Event`, `Article` + `VideoObject`, `Service`, and `BreadcrumbList`).
+- **Crawl & Trust Files**: Dynamic `/sitemap.xml`, `/robots.txt` (with AI search/training crawler policies), `/manifest.webmanifest`, custom HTTP `404` page, `noindex, nofollow` on `/admin/*`, security response headers (`HSTS`, `nosniff`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`), and `/.well-known/security.txt`.
+
 ---
 
 ## Tech Stack
@@ -105,6 +113,17 @@ Accessing the church administration portal is restricted by design:
    - All `/admin/*` subpaths are guarded by `<AdminAuthProvider />`.
    - Unauthorized attempts fail closed and redirect to `/?error=unauthorized`.
    - Sign out immediately invalidates cookies via `supabase.auth.signOut()`.
+
+---
+
+## SEO & Structured Data
+
+All developer-side SEO configuration is centralized so content and SEO updates do not require touching page components:
+
+- **Config:** `src/seo.config.ts` (site URL, brand name, address, service hours, default OG image, social profiles, verification tokens, and AI crawler policy).
+- **Metadata & JSON-LD:** `src/lib/seo/metadata.ts`, `src/lib/seo/jsonld.ts`, `src/lib/seo/serverData.ts`, and `src/components/seo/JsonLd.tsx`.
+- **Crawl & App Files:** `src/app/robots.ts`, `src/app/sitemap.ts`, `src/app/manifest.ts`, `src/app/not-found.tsx`, and `public/.well-known/security.txt`.
+- **Remaining `TODO(seo)` items:** Search `grep -rn "TODO(seo)" src/ public/` to fill in real UK phone number, official social profile URLs, Google/Bing verification tokens, dedicated logo/OG/PWA icons, and the AI training crawler policy decision.
 
 ---
 
@@ -227,6 +246,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 | Variable | Description | Exposure |
 | :--- | :--- | :--- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical production site URL (defaults to `https://christrevelationchurch.theglobalpeacemakers.org`) | Public (Bundled) |
 | `NEXT_PUBLIC_ADMIN_EMAIL` | Comma-separated list of authorized Super Admin emails | Public (Bundled) |
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase Project API URL | Public (Bundled) |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase Public Anonymous API Key | Public (Bundled) |

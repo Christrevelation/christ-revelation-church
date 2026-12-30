@@ -1,13 +1,34 @@
+import type { Metadata } from "next";
 import CtaSection from "@/components/home/CtaSection";
+import JsonLd from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildWebPageJsonLd } from "@/lib/seo/jsonld";
 
-export const metadata = {
-  title: "Privacy Policy | Christ Revelation Church",
-  description: "Privacy Policy for Christ Revelation Church.",
-};
+const title = "Privacy Policy";
+const description =
+  "Read how Christ Revelation Church collects, uses, and protects your personal information across our website, forms, and donations.";
+
+export const metadata: Metadata = buildPageMetadata({
+  title,
+  description,
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   return (
     <main className="w-full flex flex-col min-h-screen bg-[#FAFAFA] text-[#0c0c0c]">
+      <JsonLd
+        data={buildWebPageJsonLd({
+          type: "WebPage",
+          name: `${title} | Christ Revelation Church`,
+          description,
+          path: "/privacy-policy",
+          breadcrumbs: [
+            { name: "Home", path: "/" },
+            { name: "Privacy Policy" },
+          ],
+        })}
+      />
       <section className="w-full pt-32 sm:pt-40 px-6 sm:px-10 lg:px-12 pb-24">
         <div className="max-w-[800px] mx-auto w-full flex flex-col">
           

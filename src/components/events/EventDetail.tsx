@@ -16,6 +16,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { useEvents, useEvent, incrementEventViews } from "@/lib/useEvents";
+import type { AdminEvent } from "@/components/admin/events/EventForm";
 import { addRegistration, useEventRegistrations } from "@/lib/useRegistrations";
 import { isValidImageSrc } from "@/lib/utils";
 
@@ -52,10 +53,21 @@ function EventDetailSkeleton() {
   );
 }
 
-export default function EventDetail({ id }: { id: string }) {
-  const { event, isLoading } = useEvent(id);
-  const { events } = useEvents();
+export default function EventDetail({
+  id,
+  initialEvent,
+  initialEvents,
+}: {
+  id: string;
+  initialEvent?: AdminEvent | null;
+  initialEvents?: AdminEvent[];
+}) {
+  const { event: fetchedEvent, isLoading } = useEvent(id);
+  const { events: fetchedEvents } = useEvents();
   const { registrations } = useEventRegistrations(id);
+
+  const event = fetchedEvent || initialEvent || null;
+  const events = fetchedEvents.length > 0 ? fetchedEvents : initialEvents || [];
 
   // Registration form state
   const [firstName, setFirstName] = useState("");
@@ -75,7 +87,7 @@ export default function EventDetail({ id }: { id: string }) {
     }
   }, [event?.id]);
 
-  if (isLoading) {
+  if (isLoading && !event) {
     return <EventDetailSkeleton />;
   }
 

@@ -10,9 +10,11 @@ export default function Hero() {
       <div className="absolute inset-0 z-0">
         <Image
           src="/images/hero-bg.png"
-          alt="Hero background"
+          alt="Christ Revelation Church worship gathering and sanctuary"
           fill
           priority
+          fetchPriority="high"
+          sizes="100vw"
           className="object-cover object-center scale-105 animate-pulse-slow transition-transform duration-1000"
           style={{ animationDuration: '10s' }}
         />

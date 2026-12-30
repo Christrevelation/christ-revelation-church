@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { useBlogPost, useAllBlogPosts, incrementBlogViews } from "@/lib/useBlogPosts";
+import { useBlogPost, useAllBlogPosts, incrementBlogViews, type BlogPost } from "@/lib/useBlogPosts";
 import { isValidImageSrc } from "@/lib/utils";
 
 function BlogDetailSkeleton() {
@@ -29,9 +29,20 @@ function BlogDetailSkeleton() {
   );
 }
 
-export default function BlogDetail({ id }: { id: string }) {
-  const { post: blog, isLoading } = useBlogPost(id);
-  const { posts } = useAllBlogPosts();
+export default function BlogDetail({
+  id,
+  initialBlog,
+  initialPosts,
+}: {
+  id: string;
+  initialBlog?: BlogPost | null;
+  initialPosts?: BlogPost[];
+}) {
+  const { post: fetchedBlog, isLoading } = useBlogPost(id);
+  const { posts: fetchedPosts } = useAllBlogPosts();
+
+  const blog = fetchedBlog || initialBlog || null;
+  const posts = fetchedPosts.length > 0 ? fetchedPosts : initialPosts || [];
 
   useEffect(() => {
     if (blog?.id) {
@@ -39,7 +50,7 @@ export default function BlogDetail({ id }: { id: string }) {
     }
   }, [blog?.id]);
 
-  if (isLoading) {
+  if (isLoading && !blog) {
     return <BlogDetailSkeleton />;
   }
 
@@ -87,7 +98,9 @@ export default function BlogDetail({ id }: { id: string }) {
               <span className="font-open-sauce text-[10px] font-bold tracking-[0.2em] uppercase text-[#0c0c0c]/40">
                 Date
               </span>
-              <span className="font-open-sauce text-sm font-medium">{blog.date}</span>
+              <time dateTime={blog.createdAt || blog.date} className="font-open-sauce text-sm font-medium">
+                {blog.date}
+              </time>
             </div>
             <div className="flex flex-col gap-1">
               <span className="font-open-sauce text-[10px] font-bold tracking-[0.2em] uppercase text-[#0c0c0c]/40">

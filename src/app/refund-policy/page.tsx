@@ -1,13 +1,34 @@
+import type { Metadata } from "next";
 import CtaSection from "@/components/home/CtaSection";
+import JsonLd from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildWebPageJsonLd } from "@/lib/seo/jsonld";
 
-export const metadata = {
-  title: "Return & Refund Policy | Christ Revelation Church",
-  description: "Return and Refund Policy for Christ Revelation Church.",
-};
+const title = "Return & Refund Policy";
+const description =
+  "Review the donation, processing error, and event registration refund policy for Christ Revelation Church.";
+
+export const metadata: Metadata = buildPageMetadata({
+  title,
+  description,
+  path: "/refund-policy",
+});
 
 export default function RefundPolicyPage() {
   return (
     <main className="w-full flex flex-col min-h-screen bg-[#FAFAFA] text-[#0c0c0c]">
+      <JsonLd
+        data={buildWebPageJsonLd({
+          type: "WebPage",
+          name: `${title} | Christ Revelation Church`,
+          description,
+          path: "/refund-policy",
+          breadcrumbs: [
+            { name: "Home", path: "/" },
+            { name: "Return & Refund Policy" },
+          ],
+        })}
+      />
       <section className="w-full pt-32 sm:pt-40 px-6 sm:px-10 lg:px-12 pb-24">
         <div className="max-w-[800px] mx-auto w-full flex flex-col">
           

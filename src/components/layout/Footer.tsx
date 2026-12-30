@@ -27,9 +27,11 @@ export default function Footer() {
         </div>
 
         {/* Top Right: Links Columns */}
-        <div className="flex gap-16 sm:gap-24 lg:gap-32 font-open-sauce text-sm sm:text-base font-medium">
+        <nav aria-label="Footer navigation" className="flex gap-16 sm:gap-24 lg:gap-32 font-open-sauce text-sm sm:text-base font-medium">
           <div className="flex flex-col gap-2">
-            <h4 className="text-white/50 text-xs uppercase tracking-widest mb-2">Useful Links</h4>
+            <h2 className="text-white/50 text-xs uppercase tracking-widest mb-2">Useful Links</h2>
+            <Link href="/about" className="hover:opacity-70 transition-opacity">About Us</Link>
+            <Link href="/ministries" className="hover:opacity-70 transition-opacity">Ministries</Link>
             <Link href="/prayer-request" className="hover:opacity-70 transition-opacity">Prayer Request</Link>
             <Link href="/blogs" className="hover:opacity-70 transition-opacity">Blogs</Link>
             <Link href="/sermons" className="hover:opacity-70 transition-opacity">Sermons</Link>
@@ -38,20 +40,13 @@ export default function Footer() {
             <a href="https://www.theglobalpeacemakers.org/donate#donate-section" target="_blank" rel="noopener noreferrer" className="hover:opacity-70 transition-opacity">Give</a>
             <Link href="/contacts" className="hover:opacity-70 transition-opacity">Contacts</Link>
           </div>
-          {/* <div className="flex flex-col gap-2">
-            <h4 className="text-white/50 text-xs uppercase tracking-widest mb-2">Our Ministries</h4>
-            <Link href="/ministries/worship-ministry" className="hover:opacity-70 transition-opacity">Worship Ministry</Link>
-            <Link href="/ministries/outreach-ministry" className="hover:opacity-70 transition-opacity">Outreach Ministry</Link>
-            <Link href="/ministries/prayer-ministry" className="hover:opacity-70 transition-opacity">Prayer Ministry</Link>
-            <Link href="/ministries/kids-ministry" className="hover:opacity-70 transition-opacity">Kids Ministry</Link>
-          </div> */}
           <div className="flex flex-col gap-2">
-            <h4 className="text-white/50 text-xs uppercase tracking-widest mb-2">Legal</h4>
+            <h2 className="text-white/50 text-xs uppercase tracking-widest mb-2">Legal</h2>
             <Link href="/privacy-policy" className="hover:opacity-70 transition-opacity">Privacy Policy</Link>
             <Link href="/refund-policy" className="hover:opacity-70 transition-opacity">Refund Policy</Link>
             <Link href="/terms-and-conditions" className="hover:opacity-70 transition-opacity">Terms & Conditions</Link>
           </div>
-        </div>
+        </nav>
       </div>
 
       {/* Middle Section: Locations & Meta */}
@@ -73,9 +68,9 @@ export default function Footer() {
 
       {/* Bottom Section: Giant Text */}
       <div className="w-full flex justify-center border-t border-white/20 pt-20 sm:pt-24">
-        <h1 className="font-ancola text-[16vw] leading-[0.8] tracking-tight text-white font-normal select-none">
+        <p aria-hidden="true" className="font-ancola text-[16vw] leading-[0.8] tracking-tight text-white font-normal select-none">
           revelation
-        </h1>
+        </p>
       </div>
 
     </footer>

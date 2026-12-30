@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PixelTransition from "@/components/ui/PixelTransition";
 import { useEvents } from "@/lib/useEvents";
+import type { AdminEvent } from "@/components/admin/events/EventForm";
 import { useAllRegistrations } from "@/lib/useRegistrations";
 import { isValidImageSrc } from "@/lib/utils";
 
@@ -47,10 +48,17 @@ function EventCardSkeleton() {
   );
 }
 
-export default function EventsListSection() {
-  const { events, isLoading } = useEvents();
+export default function EventsListSection({
+  initialEvents = [],
+}: {
+  initialEvents?: AdminEvent[];
+}) {
+  const { events: fetchedEvents, isLoading: swrLoading } = useEvents();
   const { registrations } = useAllRegistrations();
   const [activeFilter, setActiveFilter] = useState("ALL");
+
+  const events = fetchedEvents.length > 0 ? fetchedEvents : initialEvents;
+  const isLoading = swrLoading && events.length === 0;
 
   const filteredEvents = useMemo(() => {
     if (activeFilter === "ALL") return events;
